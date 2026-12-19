@@ -1,126 +1,180 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="description" content="Fall 2026 at Suffolk: Kards 4 Kids, Marketing Me and hackathons by Elena (Helen) Riazanova.">
+<meta name="description" content="Fall 2026 at Suffolk: Kards 4 Kids, Marketing Me and AI hackathons by Elena (Helen) Riazanova.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Fall 2026 at Suffolk — Helen Riazanova</title>
+<title>Fall 2026 — Helen Riazanova</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
-.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:22px}
-.cards2 article{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:20px 22px}
-.cards2 h3{margin:4px 0 8px}
-.tag{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
-.shot{width:100%;border-radius:12px;border:1px solid rgba(127,127,127,.25);margin-top:22px}
-.nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:18px}
-.nums div{min-width:110px}.nums b{display:block;font-size:2rem;line-height:1.1}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.f-hero{padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,64px)}
+.f-hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.f-hero .kicker{font-size:14px;color:var(--soft);letter-spacing:.02em}
+.f-hero .name em{color:var(--accent);font-style:italic}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.stat{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.stat:nth-child(odd){padding-right:18px;border-right:1px solid var(--line)}
+.stat:nth-child(even){padding-left:22px}
+.stat b{display:block;font:400 clamp(40px,4.4vw,60px)/1 var(--serif);letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.row .th.tile{display:grid;place-items:center;background:var(--stage);color:var(--onstage);font:400 30px var(--serif)}
+.row .th.tile.pink{background:var(--accent);color:#fff}
+.browser{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(18,42,76,.45);transition:transform .5s}
+.browser:hover{transform:translateY(-4px) rotate(-.4deg)}
+.browser .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.browser .bar span{margin-left:10px}
+.browser img{display:block;width:100%}
+.k4k{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline li:before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent)}
+.timeline small{display:block;font-size:13px;color:var(--soft)}
+.timeline b{font:400 20px/1.3 var(--serif)}
+.timeline p{margin-top:4px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tabs button{font:500 15px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:hover{border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);animation:fade .45s ease}
+.panel[hidden]{display:none}
+.panel h3{font:400 clamp(26px,2.6vw,36px)/1.12 var(--serif)}
+.panel .lead{font:400 19px/1.4 var(--serif);margin-top:14px}
+.panel ul{margin:0;padding-left:18px;color:var(--soft)}
+.panel li{margin:7px 0}
+.panel .go{display:inline-block;margin-top:18px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ai{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.ai figure{margin:0}
+.ai img{width:100%;border-radius:16px;display:block}
+.ai figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+.ai .note{margin-bottom:16px}
+.ai .note p{font:15.5px/1.5 var(--sans);color:var(--soft);margin-top:8px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){.f-hero .wrap,.k4k,.panel,.ai{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.panel{animation:none}}
 </style>
 </head>
-<body class="p-behind">
+<body class="home">
 
 <header class="top"><div class="wrap">
-  <a class="back" href="index.html">← Main portfolio</a>
-  <a class="me" href="index.html" style="margin-left:18px">Helen Riazanova</a>
-  <a class="pill" href="index.html#contact">Contact</a>
+  <a class="me" href="index.html">Helen Riazanova</a>
+  <nav aria-label="Sections"><a href="#k4k">Kards 4 Kids</a><a href="#mm">Marketing Me</a><a href="#ai">AI</a></nav>
+  <a class="pill" href="index.html">Main portfolio</a>
 </div></header>
 
 <main>
-<section class="band case-hero"><div class="wrap">
-  <div class="ct">
-    <p class="muted">Fall 2026 · Suffolk University · MKT 315 Integrated Marketing Communications</p>
-    <h1 style="margin-top:10px">My fall <em>semester</em></h1>
-    <p class="lede">Everything I worked on this semester in one place: our Kards 4 Kids campaign, the Marketing Me series, and the AI hackathons and startup treks I joined.</p>
+<section class="f-hero" aria-label="Introduction"><div class="wrap">
+  <div>
+    <p class="kicker">Suffolk University · MKT 315 Integrated Marketing Communications · Honors</p>
+    <h1 class="name" style="margin-top:16px">Fall <em>2026</em></h1>
+    <p class="roles">One semester: a campaign that made 166 holiday cards, treating myself like a brand, and a lot of time around Boston’s AI startups.</p>
   </div>
-  <div class="cf"><dl class="facts">
-      <dt>Campaign</dt><dd>Kards 4 Kids · team campaign for Christopher's Haven</dd>
-      <dt>Personal brand</dt><dd>Marketing Me #1–#5</dd>
-      <dt>Outside class</dt><dd>Grok Bot Hackathon (3rd place), Lovable Build for a Cause, Massachusetts AI Coalition startup treks</dd>
-    </dl></div>
+  <div class="stats" aria-label="Semester in numbers">
+    <div class="stat"><b data-count="166">166</b><span>holiday cards for Christopher’s Haven</span></div>
+    <div class="stat"><b data-count="437">437</b><span>views on the landing page I built</span></div>
+    <div class="stat"><b><span data-count="85" style="display:inline;margin:0;font:inherit;color:inherit">85</span>%</b><span>open rate on my first newsletter</span></div>
+    <div class="stat"><b>3rd</b><span>place at the Grok Bot Hackathon</span></div>
+  </div>
 </div></section>
 
-<section class="band" style="padding-top:0" aria-labelledby="k4k-h"><div class="wrap">
-  <div class="section-head">
-    <h2 id="k4k-h">Kards 4 Kids</h2>
-    <p>A holiday card drive our MKT 315 team ran for kids and families supported by Christopher's Haven. Students stopped by our table in Sawyer and Samia, wrote a card, and got a free donut from Kane's Donuts. Then we delivered the cards to Christopher's Haven ourselves.</p>
+<section class="band" style="padding-top:0" aria-labelledby="idx-h"><div class="wrap">
+  <div class="index-head"><h2 id="idx-h">This semester</h2></div>
+  <div class="rows">
+    <a class="row" href="#k4k">
+      <div class="th"><img src="https://mcusercontent.com/2bb27a8765e310df418116b15/images/2af61a16-b5fe-475d-f9e9-b164e932287f.png" alt="" style="object-position:left top"></div>
+      <div><h3>Kards 4 Kids</h3><p>Our MKT 315 team campaign: a holiday card drive for kids and families supported by Christopher’s Haven.</p></div>
+      <p class="kind">Team campaign · HubSpot landing page</p><span class="arr" aria-hidden="true">↓</span>
+    </a>
+    <a class="row" href="#mm">
+      <div class="th tile pink">Me</div>
+      <div><h3>Marketing Me</h3><p>Brand strategy, a Qwoted expert profile, a LinkedIn rebuild and my first email newsletter.</p></div>
+      <p class="kind">Personal brand · four projects</p><span class="arr" aria-hidden="true">↓</span>
+    </a>
+    <a class="row" href="#ai">
+      <div class="th"><img src="https://mcusercontent.com/2bb27a8765e310df418116b15/_compresseds/63932169-3308-2ce5-6e54-fab54bbe06fe.jpg" alt=""></div>
+      <div><h3>AI hackathons and startup treks</h3><p>Third place at the Grok Bot Hackathon, Lovable’s Build for a Cause, and treks with the Massachusetts AI Coalition.</p></div>
+      <p class="kind">Outside class · AI · Boston</p><span class="arr" aria-hidden="true">↓</span>
+    </a>
   </div>
-  <div class="two">
-    <div>
-      <p><b>My part:</b> I built our landing page in HubSpot, with the event details and a reminder signup form.</p>
-      <div class="nums">
-        <div><b>166</b>cards made (goal: 100+)</div>
-        <div><b>437</b>landing page views</div>
-        <div><b>115</b>form submissions</div>
-      </div>
-      <p style="margin-top:18px"><a href="https://www.pringlearning.com/kards-4-kids">See the landing page →</a></p>
+</div></section>
+
+<section class="band client" id="k4k" aria-labelledby="k4k-h"><div class="wrap">
+  <div class="index-head"><h2 id="k4k-h">Kards 4 Kids</h2><p class="muted">MKT 315 team campaign · December 2026 · for Christopher’s Haven</p></div>
+  <div class="k4k">
+    <a class="browser reveal" href="https://www.pringlearning.com/kards-4-kids" target="_blank" rel="noopener" aria-label="Open the Kards 4 Kids landing page">
+      <div class="bar"><i></i><i></i><i></i><span>pringlearning.com/kards-4-kids</span></div>
+      <img src="https://mcusercontent.com/2bb27a8765e310df418116b15/images/2af61a16-b5fe-475d-f9e9-b164e932287f.png" alt="The Kards 4 Kids landing page I built in HubSpot" loading="lazy">
+    </a>
+    <div class="reveal">
+      <p class="lede" style="font-family:var(--serif);font-size:21px;line-height:1.35">Stop by. Write one. Make their day. Students wrote a card in five minutes, got a free donut from Kane’s Donuts, and we brought every card to Christopher’s Haven ourselves.</p>
+      <ol class="timeline" style="margin-top:26px">
+        <li><small>My part</small><b>The landing page</b><p>I built it in HubSpot: event details, both dates and a reminder signup form. 437 page views and 115 form submissions.</p></li>
+        <li><small>Dec 1 · Sawyer lobby</small><b>107 cards on day one</b><p>We beat our 100-card goal on the first day.</p></li>
+        <li><small>Dec 3 · Samia lobby</small><b>166 cards in total</b><p>59 more on the second day.</p></li>
+        <li><small>After</small><b>Delivered</b><p>We took the cards to Christopher’s Haven.</p></li>
+      </ol>
     </div>
-    <a href="https://www.pringlearning.com/kards-4-kids"><img class="shot" style="margin-top:0" src="https://mcusercontent.com/2bb27a8765e310df418116b15/images/2af61a16-b5fe-475d-f9e9-b164e932287f.png" alt="The Kards 4 Kids landing page I built in HubSpot" loading="lazy"></a>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0" aria-labelledby="mm-h"><div class="wrap">
-  <div class="section-head">
-    <h2 id="mm-h">Marketing Me</h2>
-    <p>A semester-long series where I treated myself like a brand.</p>
+<section class="band" id="mm" aria-labelledby="mm-h"><div class="wrap">
+  <div class="index-head"><h2 id="mm-h">Marketing Me</h2><p class="muted">A semester of treating myself like a brand.</p></div>
+  <div class="tabs" role="tablist" aria-label="Marketing Me projects">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Brand strategy</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Qwoted</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">LinkedIn glow-up</button>
+    <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Newsletter</button>
   </div>
-  <div class="cards2">
-    <article>
-      <span class="tag">01 · Personal brand</span>
-      <h3>The person you want when the plan breaks</h3>
-      <p>I wrote my brand strategy: who I want to reach, what I want to be known for, and how I want to sound. Voice: direct, energetic, open.</p>
-    </article>
-    <article>
-      <span class="tag">02 · Qwoted</span>
-      <h3>Where journalists find sources</h3>
-      <p>I set up an expert profile on Qwoted and looked through real media requests, to learn how people get quoted in the press.</p>
-      <p><a href="https://app.qwoted.com/sources/elena-riazanova">My Qwoted profile →</a></p>
-    </article>
-    <article>
-      <span class="tag">04 · LinkedIn glow-up</span>
-      <h3>Rebuilding my profile</h3>
-      <p>Based on feedback, I rewrote my headline around social, content and AI marketing, wrote an About section with real examples, and pinned my portfolio and AI Optimization article.</p>
-      <p><a href="https://www.linkedin.com/in/elenariazanova/">My LinkedIn →</a></p>
-    </article>
-    <article>
-      <span class="tag">05 · Newsletter</span>
-      <h3>Semester in Review</h3>
-      <p>I built an opt-in list with a Mailchimp signup form and sent my first newsletter. 11 of 13 recipients opened it, and the most-clicked links were my portfolio and LinkedIn.</p>
-      <p><a href="https://mailchi.mp/1a68d35c1e6a/what-my-marketing-class-made-me-do-this-fall">Read the newsletter →</a></p>
-    </article>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+    <div><h3>The person you want when the plan breaks</h3><p class="lead">I wrote my own brand strategy: who I want to reach, what I want to be known for, and how I want to sound.</p></div>
+    <ul><li>Brand promise: stay in the game when plans break and fix things fast</li><li>Voice: direct, energetic, open</li><li>Values: initiative, energy, open-mindedness</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div><h3>Where journalists find sources</h3><p class="lead">I set up an expert profile on Qwoted and looked through real media requests to learn how people end up quoted in the press.</p><a class="go" href="https://app.qwoted.com/sources/elena-riazanova" target="_blank" rel="noopener">My Qwoted profile ↗</a></div>
+    <ul><li>Built a source profile around events and student marketing</li><li>Learned how journalists phrase requests and what they look for</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div><h3>Rebuilding my profile</h3><p class="lead">The feedback was honest: generic banner, no About section. So I rebuilt it around social, content and AI marketing.</p><a class="go" href="https://www.linkedin.com/in/elenariazanova/" target="_blank" rel="noopener">My LinkedIn ↗</a></div>
+    <ul><li>New headline: Social, Content and Community Marketing · Gen Z · Consumer Tech · AI</li><li>An About section with real examples</li><li>Featured: my portfolio, my AI Optimization article and @cutlinx</li><li>Started posting about the events I go to; my Formlabs trek post reached 1,732 impressions</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <div><h3>Semester in Review</h3><p class="lead">My first email newsletter, built in Mailchimp and sent to an opt-in list I grew with my own signup form.</p><a class="go" href="https://mailchi.mp/1a68d35c1e6a/what-my-marketing-class-made-me-do-this-fall" target="_blank" rel="noopener">Read the newsletter ↗</a></div>
+    <ul><li>13 recipients, all signed up through the form</li><li>11 of 13 opened it, 6 clicked</li><li>Most-clicked links: my portfolio and my LinkedIn</li></ul>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0" aria-labelledby="ai-h"><div class="wrap">
-  <div class="section-head">
-    <h2 id="ai-h">AI hackathons and startup treks</h2>
-    <p>Outside class, I spent the semester around Boston's AI startups.</p>
-  </div>
-  <div class="two">
-    <div>
-      <p><b>Grok Bot Hackathon, 3rd place</b> (Enlaye and French Tech Boston). Our team built Drawbridge, an agent that reads bridge inspection reports and flags the decisions an engineer needs to look at. My job was to check that our agent caught what humans miss and that every quote matched its source.</p>
-      <p><b>Lovable “Build for a Cause.”</b> In one hour our team built AccessKit, a tool that finds accessibility issues in apps made with AI. I worked on the idea and the pitch.</p>
-      <p><b>Massachusetts AI Coalition startup treks</b> at WHOOP, Lovable, Formlabs and Enlaye.</p>
-      <p><a href="https://www.linkedin.com/in/elenariazanova/recent-activity/all/">Posts about these on LinkedIn →</a></p>
+<section class="band lab" id="ai" aria-labelledby="ai-h"><div class="wrap">
+  <div class="index-head"><h2 id="ai-h">AI hackathons and startup treks</h2><p class="muted">Outside class, around Boston’s AI startups.</p></div>
+  <div class="ai">
+    <figure class="reveal"><img src="https://mcusercontent.com/2bb27a8765e310df418116b15/_compresseds/63932169-3308-2ce5-6e54-fab54bbe06fe.jpg" alt="Elena with her teammates at the Grok Bot Hackathon" loading="lazy"><figcaption>Grok Bot Hackathon, hosted by Enlaye and French Tech Boston</figcaption></figure>
+    <div class="reveal">
+      <div class="note"><small>3rd place</small>Grok Bot Hackathon<p>Our team built Drawbridge, an agent that reads bridge inspection reports and shows engineers the few decisions that need attention. My job was to make sure it caught what humans miss and that every quote matched its source.</p></div>
+      <div class="note"><small>One hour to build, two minutes to pitch</small>Lovable · Build for a Cause<p>We built AccessKit, a tool that finds accessibility barriers in apps made with AI. I worked on the idea and the pitch.</p></div>
+      <div class="note"><small>Massachusetts AI Coalition</small>Startup treks<p>WHOOP, Lovable, Formlabs and Enlaye.</p></div>
     </div>
-    <img class="shot" style="margin-top:0" src="https://mcusercontent.com/2bb27a8765e310df418116b15/_compresseds/63932169-3308-2ce5-6e54-fab54bbe06fe.jpg" alt="Elena with her teammates at the Grok Bot Hackathon" loading="lazy">
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0" aria-labelledby="more-h"><div class="wrap">
-  <div class="section-head">
-    <h2 id="more-h">Also this semester</h2>
-    <p>Client work with SafeBVM through Suffolk in the Hub, my AI Optimization article, and @cutlinx are on my <a href="index.html#work">main portfolio</a>.</p>
-  </div>
+<section class="band contact" aria-labelledby="c-h"><div class="wrap">
+  <div><h2 id="c-h" class="big">See the rest</h2><p class="muted" style="margin-top:14px;max-width:46ch">My client work for SafeBVM, my AI Optimization article and @cutlinx are on my main portfolio.</p></div>
+  <div><div class="links"><a class="pill solid" href="index.html">Main portfolio</a><a class="pill" href="https://www.linkedin.com/in/elenariazanova" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill" href="mailto:ruazelena@gmail.com">Email me</a></div></div>
 </div></section>
-
-<div class="wrap next">
-  <a class="back" href="index.html">← Main portfolio</a>
-  <a class="go" href="index.html#contact">Get in touch →</a>
-</div>
 </main>
 
 <footer><div class="wrap">Elena (Helen) Riazanova · Boston · <a href="mailto:ruazelena@gmail.com">ruazelena@gmail.com</a></div></footer>
-<script src="site.js"></script>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();}});});
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!('IntersectionObserver' in window)||still){[].forEach.call(document.querySelectorAll('.reveal'),function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+[].forEach.call(document.querySelectorAll('.reveal'),function(e){io.observe(e)});
+[].forEach.call(document.querySelectorAll('[data-count]'),function(el){var end=+el.getAttribute('data-count'),t0=null;el.textContent='0';function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});
+})();
+</script>
 </body></html>
