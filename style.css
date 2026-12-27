@@ -315,3 +315,6 @@ footer a{color:inherit}
 .lab-grid.two figcaption span{max-width:40ch}
 @media (max-width:760px){.lab-grid.two figure{width:74vw}}
 @media (max-width:760px){.row{grid-template-columns:64px minmax(0,1fr) 24px}.row h3{font-size:22px}}
+
+/* Edits section (light background) */
+.edits .lab-grid figcaption span{color:var(--soft)}
