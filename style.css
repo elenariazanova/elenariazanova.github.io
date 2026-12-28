@@ -319,3 +319,4 @@ footer a{color:inherit}
 /* Edits section (light background) */
 .edits .lab-grid figcaption span{color:var(--soft)}
 @media (min-width:761px){.edits .lab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.edits .lab-grid figcaption{font-size:18px}}
+video[data-auto]{cursor:pointer}

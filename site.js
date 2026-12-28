@@ -7,11 +7,22 @@
     es.forEach((e) => {
       const v = e.target;
       if (calm) return;
-      if (e.isIntersecting && !v.dataset.hold) { v.muted = v.dataset.unmuted ? false : true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (e.isIntersecting && !v.dataset.hold) { v.muted = v.dataset.unmuted ? false : true; const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; }); }
       else v.pause();
     });
   }, { threshold: 0.35 });
-  vids.forEach((v) => { v.muted = true; v.playsInline = true; vis.observe(v); });
+  vids.forEach((v) => {
+    v.muted = true; v.playsInline = true; vis.observe(v);
+    /* tap to play/pause: works even when the browser blocks autoplay (Low Power Mode, autoplay off) */
+    v.addEventListener('click', (ev) => {
+      if (v.controls) return;
+      const inDeck = v.closest('.deck .card');
+      if (inDeck && inDeck.dataset.pos && inDeck.dataset.pos !== '0') return;
+      ev.stopPropagation();
+      if (v.paused) { v.dataset.hold = ''; const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; }); }
+      else { v.pause(); v.dataset.hold = '1'; }
+    });
+  });
 
   /* sound toggles */
   document.querySelectorAll('[data-sound]').forEach((b) => {
